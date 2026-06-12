@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4대 섬유 가상 실험실</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Labels inside canvas wrapper */
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .canvas-label {
+            position: absolute;
+            background: rgba(33, 25, 34, 0.9);
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #ffffff;
+            pointer-events: none;
+            font-weight: 500;
+        }
+
+        .interactive-action-container {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--bg-base);
+            border: 2px dashed var(--accent);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .action-instruction {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .btn-action {
+            background: var(--base-color-red);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 4px auto;
+            width: fit-content;
+        }
+
+        .btn-action:hover {
+            background-color: var(--base-color-red-hover);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-warm-light);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--base-color-red);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-flask-vial icon-spin-slow"></i>
+                <h1>4대 섬유 가상 실험실</h1>
+            </div>
+            <p class="subtitle">구리암모늄 레이온 및 나일론 계면 축합, 폴리에스터 에스테르화 결합 화학 반응과 면의 물리적 공정을 비교해보세요.</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-workspace">
+            
+            <!-- Control & Selector Panel -->
+            <section class="control-panel">
+                <h2 class="section-title"><i class="fa-solid fa-sliders"></i> 실험 조작 패널</h2>
+                <div class="card selector-card">
+                    <p class="card-desc">원하는 섬유를 고르고 단계를 차례대로 클릭해 나만의 섬유를 완성해 보세요.</p>
+                    
+                    <div class="fiber-selectors">
+                        <!-- Cotton Button -->
+                        <button class="btn-fiber active" data-fiber="cotton">
+                            <span class="fiber-badge cotton-bg">천연</span>
+                            <span class="fiber-name">면 (Cotton)</span>
+                            <span class="fiber-chemical">목화 수확 및 물리 가공 공정</span>
+                        </button>
+                        
+                        <!-- Rayon Button -->
+                        <button class="btn-fiber" data-fiber="rayon">
+                            <span class="fiber-badge rayon-bg">재생</span>
+                            <span class="fiber-name">레이온 (Rayon)</span>
+                            <span class="fiber-chemical">구리암모늄 수용액 화학 재생 실험</span>
+                        </button>
+                        
+                        <!-- Nylon Button -->
+                        <button class="btn-fiber" data-fiber="nylon">
+                            <span class="fiber-badge nylon-bg">합성</span>
+                            <span class="fiber-name">나일론 6,6</span>
+                            <span class="fiber-chemical">디아민 및 아디프산 계면 축합</span>
+                        </button>
+
+                        <!-- Polyester Button -->
+                        <button class="btn-fiber" data-fiber="polyester">
+                            <span class="fiber-badge polyester-bg">합성</span>
+                            <span class="fiber-name">폴리에스터 (PET)</span>
+                            <span class="fiber-chemical">에틸렌글리콜 및 테레프탈산 축합 중합</span>
+                        </button>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- Process Control Buttons -->
+                    <div class="process-controls">
+                        <h3>실험 과정 진행 (Step)</h3>
+                        <div class="process-steps-buttons">
+                            <button class="btn-step active" data-step="1">
+                                <span class="step-num">1</span>
+                                <span class="step-label" id="step-label-1">원료 준비</span>
+                            </button>
+                            <button class="btn-step" data-step="2">
+                                <span class="step-num">2</span>
+                                <span class="step-label" id="step-label-2">반응 및 방사</span>
+                            </button>
+                            <button class="btn-step" data-step="3">
+                                <span class="step-num">3</span>
+                                <span class="step-label" id="step-label-3">연신 및 완성</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- INTERACTIVE ACTION CONTAINER -->
+                    <div class="interactive-action-container" id="actionContainer">
+                        <div class="action-instruction" id="actionInstruction">실험 기구를 클릭해 반응을 진행시키세요.</div>
+                        <button class="btn-action" id="actionButton"><i class="fa-solid fa-play"></i> 실험 시작</button>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="progressBarFill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chemistry Info Card -->
+                <div class="card info-card" id="chemistry-info">
+                    <h3 class="info-title"><i class="fa-solid fa-atom"></i> 화학적 특징 및 원리</h3>
+                    <div class="info-content">
+                        <!-- Content injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Simulation Display Panel -->
+            <section class="display-panel">
+                <!-- Macroscopic Process Simulation -->
+                <div class="card sim-card">
+                    <h2 class="section-title"><i class="fa-solid fa-industry"></i> 거시적 실험실 스케일 화면</h2>
+                    <div class="canvas-container macro-container">
+                        <div class="canvas-wrapper">
+                            <canvas id="macroCanvas"></canvas>
+                            <!-- Labeled Elements inside canvas -->
+                            <div class="canvas-label" id="label-macro-1" style="display:none; left: 10px; top: 10px;">대기 중</div>
+                            <div class="canvas-label" id="label-macro-2" style="display:none; right: 10px; top: 10px;">대기 중</div>
+                        </div>
+                        <div class="process-overlay" id="processOverlay">
+                            <span class="status-badge" id="processStatus">원료 준비 대기 중</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Microscopic (Molecular) Simulation & Microscope -->
+                <div class="micro-grid">
+                    <!-- Molecular Level Canvas -->
+                    <div class="card sim-card">
+                        <h2 class="section-title"><i class="fa-solid fa-dna"></i> 분자/중합체 상태 모니터</h2>
+                        <div class="canvas-container micro-container">
+                            <div class="canvas-wrapper">
+                                <canvas id="microCanvas"></canvas>
+                                <div class="canvas-label" id="label-micro-1" style="display:none; left: 10px; top: 10px;">분자 상태</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Microscope magnifying glass visual -->
+                    <div class="card sim-card microscope-card">
+                        <h2 class="section-title"><i class="fa-solid fa-magnifying-glass"></i> 가상 현미경 뷰 (Micro View)</h2>
+                        <div class="microscope-lens-wrapper">
+                            <div class="microscope-lens">
+                                <canvas id="microscopeCanvas"></canvas>
+                                <div class="lens-reflection"></div>
+                                <div class="lens-grid"></div>
+                            </div>
+                        </div>
+                        <div class="microscope-desc" id="microscopeDesc">
+                            섬유 단면 및 분자 정렬 상태
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Explanation Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 화학 교육용 가상 실험실. 4대 섬유 공정 비교 프로젝트.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

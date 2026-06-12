@@ -1,0 +1,469 @@
+/* Pinterest Gestalt Inspired Design System & Custom Lab Styling */
+:root {
+    /* Base Color Tokens */
+    --base-color-red: #e60023;
+    --base-color-red-hover: #ad0018;
+    --base-color-plum-black: #211922;
+    --base-color-black: #000000;
+    --base-color-olive-gray: #62625b;
+    --base-color-warm-silver: #91918c;
+    --base-color-focus-blue: #435ee5;
+    
+    /* Surface & Neutral Tokens */
+    --bg-base: #f6f6f3; /* Warm light white canvas */
+    --bg-card: #ffffff; /* Clean white cards */
+    --bg-sand: #e5e5e0; /* Warm sand secondary bg */
+    --bg-warm-light: #e0e0d9;
+    --border-color: #c8c8c1;
+    --border-hover: #bcbcb3;
+    
+    /* Text Semantic Tokens */
+    --text-primary: var(--base-color-plum-black);
+    --text-secondary: var(--base-color-olive-gray);
+    --text-muted: var(--base-color-warm-silver);
+    
+    /* Fiber Theme Accents (Pinterest Styling) */
+    --color-cotton: #2b48d4;
+    --color-rayon: #103c25;
+    --color-nylon: #7e238b;
+    --color-polyester: #6845ab;
+    
+    --accent: var(--base-color-red);
+    --accent-hover: var(--base-color-red-hover);
+    
+    /* Typography */
+    --font-family: 'Pin Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    letter-spacing: -0.3px;
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1400px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Header - Pinterest Lifestyle Magazine Clean Look */
+.app-header {
+    border-bottom: 2px solid var(--bg-sand);
+    padding-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i {
+    font-size: 24px;
+    color: var(--base-color-red);
+}
+
+.logo h1 {
+    font-family: var(--font-family);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--base-color-plum-black);
+    letter-spacing: -1.2px; /* Negative tracking */
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.4;
+    max-width: 800px;
+}
+
+/* Layout Grid */
+.app-workspace {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--base-color-plum-black);
+    text-transform: uppercase;
+}
+
+.section-title i {
+    color: var(--base-color-olive-gray);
+}
+
+/* Gestalt Cards (No Box Shadow, photography first feel) */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    transition: border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--border-hover);
+}
+
+.card-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 20px 0;
+}
+
+/* Controls panel */
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.fiber-selectors {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Fiber Selection Buttons - Warm Secondary Tone */
+.btn-fiber {
+    background: var(--bg-sand);
+    border: 1px solid transparent;
+    border-radius: 16px;
+    padding: 12px 16px;
+    color: var(--base-color-black);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.fiber-badge {
+    align-self: flex-start;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-weight: 700;
+}
+
+.cotton-bg { background: rgba(43, 72, 212, 0.1); color: var(--color-cotton); }
+.rayon-bg { background: rgba(16, 60, 37, 0.1); color: var(--color-rayon); }
+.nylon-bg { background: rgba(126, 35, 139, 0.1); color: var(--color-nylon); }
+.polyester-bg { background: rgba(104, 69, 171, 0.1); color: var(--color-polyester); }
+
+.fiber-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.fiber-chemical {
+    font-size: 12px;
+    color: var(--base-color-olive-gray);
+}
+
+/* Gestalt Active Red Border State */
+.btn-fiber.active {
+    border-color: var(--base-color-red);
+    background: #ffffff;
+}
+
+.btn-fiber:hover:not(.active) {
+    background: var(--bg-warm-light);
+}
+
+/* Step Buttons */
+.process-controls h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--base-color-olive-gray);
+    margin-bottom: 8px;
+}
+
+.process-steps-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.btn-step {
+    background: var(--bg-sand);
+    border: none;
+    border-radius: 16px;
+    padding: 10px 16px;
+    color: var(--base-color-black);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.btn-step .step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--bg-warm-light);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--base-color-plum-black);
+}
+
+.btn-step.active {
+    background: var(--base-color-red);
+    color: #ffffff;
+}
+
+.btn-step.active .step-num {
+    background: #ffffff;
+    color: var(--base-color-red);
+}
+
+.btn-step:hover:not(.active) {
+    background: var(--bg-warm-light);
+}
+
+/* Info Card */
+.info-card {
+    flex-grow: 1;
+}
+
+.info-title {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--base-color-plum-black);
+    font-weight: 700;
+}
+
+.info-content p {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.info-content ul {
+    margin-left: 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.info-content li {
+    margin-bottom: 6px;
+}
+
+.chemical-formula {
+    background: var(--bg-base);
+    padding: 8px;
+    border-radius: 12px;
+    font-family: monospace;
+    font-size: 12px;
+    color: var(--base-color-plum-black);
+    text-align: center;
+    margin: 8px 0;
+    border: 1px solid var(--border-color);
+}
+
+/* Display Panel */
+.display-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.canvas-container {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #020617;
+    border: 1px solid var(--border-color);
+}
+
+.macro-container {
+    height: 320px;
+}
+
+.micro-container {
+    height: 280px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.process-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    pointer-events: none;
+}
+
+.status-badge {
+    background: rgba(33, 25, 34, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-badge::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--base-color-red);
+}
+
+/* Micro Grid */
+.micro-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+}
+
+/* Microscope Card */
+.microscope-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.microscope-lens-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 12px 0 16px 0;
+    border-radius: 50%;
+    padding: 6px;
+    background: var(--bg-sand);
+    border: 1px solid var(--border-color);
+}
+
+.microscope-lens {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #020617;
+    border: 3px solid var(--bg-warm-light);
+}
+
+.microscope-lens canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.lens-reflection {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.lens-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.95);
+    pointer-events: none;
+}
+
+.microscope-desc {
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+    padding: 0 8px;
+}
+
+/* Footer */
+.app-footer {
+    text-align: center;
+    padding: 24px 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+}
+
+/* Responsive Rules */
+@media (max-width: 1024px) {
+    .app-workspace {
+        grid-template-columns: 1fr;
+    }
+    
+    .micro-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .microscope-card {
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 24px;
+    }
+    
+    .microscope-lens-wrapper {
+        margin: 0;
+    }
+    
+    .microscope-desc {
+        max-width: 300px;
+        text-align: left;
+    }
+}
